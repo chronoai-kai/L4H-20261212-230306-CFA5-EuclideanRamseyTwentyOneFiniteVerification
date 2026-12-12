@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-230306-CFA5-EuclideanRamseyTwentyOneFiniteVerification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "The sampling rules yield 728 distinct intervals. Exactly the eight listed reduced pairs escape coverage among the 5262 tested pairs.",
+          "title": "Finite rational coverage for the twenty-one-term bound",
+          "value": "Finite rational coverage for the twenty-one-term bound."
+        },
+        "zh": {
+          "statement": "指定的采样规则生成七百二十八个不同区间。在五千二百六十二个最简分数对中，恰有原文列出的八个分数对未被覆盖。",
+          "title": "二十一项界的有限有理比值覆盖",
+          "value": "二十一项界的有限有理比值覆盖。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hei Chun Leung",
+          "Chi Hoi Yip"
+        ],
+        "locator": "Section 4.2, page 9",
+        "path": "README.md",
+        "prior_credit": "The cited paper proves this statement using the methods at the given locator.",
+        "revision": "4d5fe86025ad421a28155a3c986ccd18fbea8ccc",
+        "sha256": "9974917fb9d460f3889c60cefb35b377d01e663904551e2eb216732d3ed9a370"
+      },
+      "state": "preparing",
+      "target_digest": "619809e31e775263708309ab99f27fd30dd919ed25d587646c762523f8dd3343"
+    }
+  }
 }
