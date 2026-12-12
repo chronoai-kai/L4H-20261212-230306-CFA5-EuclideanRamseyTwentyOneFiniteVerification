@@ -24,6 +24,30 @@
           "value": "二十一项界的有限有理比值覆盖。"
         }
       },
+      "review": {
+        "boundary_cases": "Check positive dimensions and lengths and the endpoints included by each exact source definition.",
+        "correspondence": {
+          "conclusion": "The sampling rules yield 728 distinct intervals. Exactly the eight listed reduced pairs escape coverage among the 5262 tested pairs.",
+          "correspondence": "The frozen target is the closed declaration ramseyTwentyOneFiniteVerification.",
+          "definitions": "Progressions are indexed by their finite length. Squared spacings and circular gaps are those in the cited section.",
+          "hypotheses": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+          "reviewer": "site-review-kdaZcZEL9mI11SQs8Thch2LmxtHzBqDiWHn3hbQEp7Q",
+          "scope": "Section 4.2, page 9",
+          "source_statement": "There are exactly $5262$ pairs of coprime positive integers $(a,b)$ with $175a+11b<5775$. The computation described in Section 4 produces $728$ further intervals on which $G_{p,21}(U)\\leq s$. Applying the exact criterion ( 13 ) to these intervals handles $5254$ of the $5262$ pairs, leaving the eight values $\\left\\{\\frac{1}{4},\\frac{1}{8},\\frac{1}{9},\\frac{1}{10},\\frac{2}{11},\\frac{2}{15},\\frac{2}{23},\\frac{3}{4}\\right\\}.$\nFor each integer $9\\leq p\\leq 65$, set $s=\\lfloor(p-1)/4\\rfloor$ and evaluate $G_{p,21}(j/10)$ for $0\\leq j<5p$. By ( 9 ), these values of $u$ represent all multiples of $1/10$ modulo $p/2$. For each $u=j/10$ with $g=G_{p,21}(u)\\leq s$, the Lipschitz estimate gives $G_{p,21}(U)\\leq s$ whenever $U\\in\\left[u-\\frac{s-g}{100},\\,u+\\frac{s-g}{100}\\right]\\pmod{p/2}.$ The computation yields $728$ distinct intervals, each associated with a specified choice of $p$ and $s$ and interpreted modulo $p/2$. There are $5262$ pairs of coprime positive integers satisfying $175a+11b<5775$. For each pair and each interval $[c,d]$, we apply ( 13 ) with $[A,B]=[s,p/2-s]$ and $T=p/2$. For exactly $5254$ pairs, at least one test holds, leaving the eight fractions in ( 25 ). The four additional cases in Subsection 3.3 are verified using ( 11 ). The files verify_uniform22_with_rational17.cpp, verify_gaps.cpp, verify_coverage.py, and verify_four.cpp, together with the two exact gap tables and instructions for reproducing the computations, are available at [ 12 ]."
+        },
+        "dependencies": "The admitted Mathlib real, finite-set and Euclidean-space definitions.",
+        "domains": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+        "evidence": {
+          "audit_sha256": "12c578f50270a25363496588c02c15afda9c186cbc9f88855436f610132ba6ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0265cbdff62f9a1562546be065156702e0d991dd604a11579d843c8fb5559355"
+        },
+        "nonvacuity": "The paper specifies nonempty input ranges for the displayed proposition.",
+        "preparer": "site-publication-4d5fe86025ad421a28155a3c986ccd18fbea8ccc",
+        "reviewer": "site-review-kdaZcZEL9mI11SQs8Thch2LmxtHzBqDiWHn3hbQEp7Q",
+        "source_sha256": "9974917fb9d460f3889c60cefb35b377d01e663904551e2eb216732d3ed9a370",
+        "target_digest": "619809e31e775263708309ab99f27fd30dd919ed25d587646c762523f8dd3343"
+      },
       "source": {
         "authors": [
           "Hei Chun Leung",
@@ -35,7 +59,7 @@
         "revision": "4d5fe86025ad421a28155a3c986ccd18fbea8ccc",
         "sha256": "9974917fb9d460f3889c60cefb35b377d01e663904551e2eb216732d3ed9a370"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "619809e31e775263708309ab99f27fd30dd919ed25d587646c762523f8dd3343"
     }
   }

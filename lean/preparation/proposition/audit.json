@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient sample interval is half-open modulo the half-period, with index zero accepted when its exact gap meets the bound.",
+      "clause": "source-claim",
+      "conclusion": "There are five thousand two hundred sixty-two screened pairs and seven hundred twenty-eight distinct intervals, and the eight specified pairs are exactly the complement of coverage.",
+      "definitions": "The gap threshold is the integer part of the modulus less one divided by four. Accepted samples get the corresponding Lipschitz interval and duplicate rows are merged.",
+      "dependencies": "Exact collision evaluation, finite set filtering and image deduplication, and the integer ceiling-floor criterion implement the finite screen.",
+      "hypotheses": "The pair domain is positive and coprime with the strict weighted inequality. It implies the printed finite Lean bounds on numerator and denominator.",
+      "nonvacuity": "The independent screen reproduces two nonempty sets, the certified covered pairs and the eight pairs that remain for Section 3.3.",
+      "quantifiers": "The finite screen checks all moduli from nine to sixty-five and all sample indices below five times the modulus. Every remaining reduced pair is tested.",
+      "scope_and_credit": "Leung and Yip give the finite calculation in Section 4.2. Its eight remaining ratios are inputs to the next construction step.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0265cbdff62f9a1562546be065156702e0d991dd604a11579d843c8fb5559355",
+  "repository": "lean4human/L4H-20261212-230306-CFA5-EuclideanRamseyTwentyOneFiniteVerification",
+  "reviewer_operation": "site-review-kdaZcZEL9mI11SQs8Thch2LmxtHzBqDiWHn3hbQEp7Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 9 Section 4.2 imports the eight exceptions of equation 25. Independent integer-residue enumeration checked all 10,545 prescribed coefficient samples, yielding 728 distinct intervals. The ceiling-floor test reproduced exactly 5,254 covered pairs and the same eight misses.",
+  "source_digest": "9974917fb9d460f3889c60cefb35b377d01e663904551e2eb216732d3ed9a370",
+  "target_id": "proposition"
+}
