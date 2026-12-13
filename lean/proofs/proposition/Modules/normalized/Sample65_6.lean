@@ -1,5 +1,14 @@
 import CertificateBounds
 
+private theorem witnessPoints :
+    intSortedPoints (65 * maximumGapScale : ℕ) 21 (6 * (maximumGapScale / 10) : ℕ) 20519001360 =
+      [0, 4090497840, 4822131600, 6584703840, 13801273200, 13801273200, 44230586400, 46891072800, 49085974080, 59229078480, 70702426080, 77187361680, 86000222880, 90123976800, 90556305840, 102461982480, 104690139840, 109079942400, 129233126880, 129399407280, 134520843600] := by
+  decide +kernel
+
+private theorem witnessGap : scaledGapAt 65 6 20519001360 = 30429313200 := by
+  rw [scaledGapAt, intGap, witnessPoints]
+  decide +kernel
+
 private theorem cover_0 : scaledColumnCheck 65 6 0 30429313200 = true := by
   decide +kernel
 
@@ -66,7 +75,7 @@ private theorem cover_20 : scaledColumnCheck 65 6 20 30429313200 = true := by
 theorem exactSample_65_6 :
     ramseyMaxGap ((65 : ℕ) : ℝ) 21 (((6 : ℕ) : ℝ)/10) =
       ((30429313200 : ℤ) : ℝ)/maximumGapScale := by
-  refine ramseySampleGap_eq_of_columns 65 6 (by decide) 30429313200 20519001360 (by decide) ?_ (by decide +kernel)
+  refine ramseySampleGap_eq_of_columns 65 6 (by decide) 30429313200 20519001360 (by decide) ?_ witnessGap
   intro column
   fin_cases column
   · exact cover_0
