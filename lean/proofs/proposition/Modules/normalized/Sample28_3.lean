@@ -1,72 +1,82 @@
-import CertificateBounds
+import NatCertificate
 
-private theorem cover_0 : scaledColumnCheck 28 3 0 15131516400 = true := by
+private theorem witnessPoints :
+    intSortedPoints (28 * maximumGapScale : ℕ) 21
+      (3 * (maximumGapScale / 10) : ℕ) 18623404800 =
+      [0, 0, 1862340480, 1862340480, 3026303280, 3026303280, 4655851200, 19787367600, 19787367600, 25141596480, 25141596480, 30961410480, 30961410480, 36548431920, 36548431920, 44696171520, 44696171520, 45860134320, 45860134320, 58663725120, 58663725120] := by
   decide +kernel
 
-private theorem cover_1 : scaledColumnCheck 28 3 1 15131516400 = true := by
+private theorem witnessGap : scaledGapAt 28 3 18623404800 = 15131516400 := by
+  rw [scaledGapAt, intGap, witnessPoints]
   decide +kernel
 
-private theorem cover_2 : scaledColumnCheck 28 3 2 15131516400 = true := by
+private theorem cover_0 : natColumnCheck 28 3 0 15131516400 = true := by
   decide +kernel
 
-private theorem cover_3 : scaledColumnCheck 28 3 3 15131516400 = true := by
+private theorem cover_1 : natColumnCheck 28 3 1 15131516400 = true := by
   decide +kernel
 
-private theorem cover_4 : scaledColumnCheck 28 3 4 15131516400 = true := by
+private theorem cover_2 : natColumnCheck 28 3 2 15131516400 = true := by
   decide +kernel
 
-private theorem cover_5 : scaledColumnCheck 28 3 5 15131516400 = true := by
+private theorem cover_3 : natColumnCheck 28 3 3 15131516400 = true := by
   decide +kernel
 
-private theorem cover_6 : scaledColumnCheck 28 3 6 15131516400 = true := by
+private theorem cover_4 : natColumnCheck 28 3 4 15131516400 = true := by
   decide +kernel
 
-private theorem cover_7 : scaledColumnCheck 28 3 7 15131516400 = true := by
+private theorem cover_5 : natColumnCheck 28 3 5 15131516400 = true := by
   decide +kernel
 
-private theorem cover_8 : scaledColumnCheck 28 3 8 15131516400 = true := by
+private theorem cover_6 : natColumnCheck 28 3 6 15131516400 = true := by
   decide +kernel
 
-private theorem cover_9 : scaledColumnCheck 28 3 9 15131516400 = true := by
+private theorem cover_7 : natColumnCheck 28 3 7 15131516400 = true := by
   decide +kernel
 
-private theorem cover_10 : scaledColumnCheck 28 3 10 15131516400 = true := by
+private theorem cover_8 : natColumnCheck 28 3 8 15131516400 = true := by
   decide +kernel
 
-private theorem cover_11 : scaledColumnCheck 28 3 11 15131516400 = true := by
+private theorem cover_9 : natColumnCheck 28 3 9 15131516400 = true := by
   decide +kernel
 
-private theorem cover_12 : scaledColumnCheck 28 3 12 15131516400 = true := by
+private theorem cover_10 : natColumnCheck 28 3 10 15131516400 = true := by
   decide +kernel
 
-private theorem cover_13 : scaledColumnCheck 28 3 13 15131516400 = true := by
+private theorem cover_11 : natColumnCheck 28 3 11 15131516400 = true := by
   decide +kernel
 
-private theorem cover_14 : scaledColumnCheck 28 3 14 15131516400 = true := by
+private theorem cover_12 : natColumnCheck 28 3 12 15131516400 = true := by
   decide +kernel
 
-private theorem cover_15 : scaledColumnCheck 28 3 15 15131516400 = true := by
+private theorem cover_13 : natColumnCheck 28 3 13 15131516400 = true := by
   decide +kernel
 
-private theorem cover_16 : scaledColumnCheck 28 3 16 15131516400 = true := by
+private theorem cover_14 : natColumnCheck 28 3 14 15131516400 = true := by
   decide +kernel
 
-private theorem cover_17 : scaledColumnCheck 28 3 17 15131516400 = true := by
+private theorem cover_15 : natColumnCheck 28 3 15 15131516400 = true := by
   decide +kernel
 
-private theorem cover_18 : scaledColumnCheck 28 3 18 15131516400 = true := by
+private theorem cover_16 : natColumnCheck 28 3 16 15131516400 = true := by
   decide +kernel
 
-private theorem cover_19 : scaledColumnCheck 28 3 19 15131516400 = true := by
+private theorem cover_17 : natColumnCheck 28 3 17 15131516400 = true := by
   decide +kernel
 
-private theorem cover_20 : scaledColumnCheck 28 3 20 15131516400 = true := by
+private theorem cover_18 : natColumnCheck 28 3 18 15131516400 = true := by
+  decide +kernel
+
+private theorem cover_19 : natColumnCheck 28 3 19 15131516400 = true := by
+  decide +kernel
+
+private theorem cover_20 : natColumnCheck 28 3 20 15131516400 = true := by
   decide +kernel
 
 theorem exactSample_28_3 :
     ramseyMaxGap ((28 : ℕ) : ℝ) 21 (((3 : ℕ) : ℝ)/10) =
       ((15131516400 : ℤ) : ℝ)/maximumGapScale := by
-  refine ramseySampleGap_eq_of_columns 28 3 (by decide) 15131516400 18623404800 (by decide) ?_ (by decide +kernel)
+  refine ramseySampleGap_eq_of_natChecks 28 3 (by decide) 15131516400 18623404800 ?_ witnessGap
   intro column
   fin_cases column
   · exact cover_0
